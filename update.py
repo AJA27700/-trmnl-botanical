@@ -4,9 +4,10 @@ import urllib.parse
 import requests
 from openai import OpenAI
 
+# 1. Connect to Google Gemini using its free OpenAI-compatible endpoint
 client = OpenAI(
-    base_url="https://api.groq.com/openai/v1",
-    api_key=os.environ.get("GROQ_API_KEY")
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    api_key=os.environ.get("GEMINI_API_KEY")
 )
 TRMNL_WEBHOOK_URL = os.environ.get("TRMNL_WEBHOOK_URL")
 
@@ -27,9 +28,8 @@ Respond ONLY with valid JSON in this exact structure:
 }
 """
 
-# Uses the universal free Groq model
 response = client.chat.completions.create(
-    model="llama-3.1-8b-instant",
+    model="gemini-1.5-flash",
     response_format={"type": "json_object"},
     messages=[{"role": "user", "content": prompt}]
 )
@@ -37,11 +37,10 @@ response = client.chat.completions.create(
 data = json.loads(response.choices[0].message.content)
 specimen = data.get("specimen", {})
 
-# Reliable fallback image if Wikipedia doesn't have one
+# 2. Look up real photo on Wikipedia
 fallback_img = "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&auto=format&fit=crop&q=80"
 image_url = ""
 
-# Look up real photo on Wikipedia
 for query in [specimen.get("scientific_name"), specimen.get("name")]:
     if not query:
         continue
@@ -60,9 +59,11 @@ for query in [specimen.get("scientific_name"), specimen.get("name")]:
 
 data["specimen"]["image_url"] = image_url if image_url else fallback_img
 
-# Send to TRMNL
-requests.post(
+# 3. Send to TRMNL Webhook
+res = requests.post(
     TRMNL_WEBHOOK_URL,
     headers={"Content-Type": "application/json"},
     json={"merge_variables": data}
 )
+
+print(f"TRMNL Status: {res.status_code}")
