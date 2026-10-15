@@ -1,5 +1,6 @@
 import os
 import json
+import urllib.parse
 import requests
 from openai import OpenAI
 
@@ -26,8 +27,9 @@ Respond ONLY with valid JSON in this exact structure:
 }
 """
 
+# Uses the universal free Groq model
 response = client.chat.completions.create(
-    model="llama-3.3-70b-versatile",
+    model="llama-3.1-8b-instant",
     response_format={"type": "json_object"},
     messages=[{"role": "user", "content": prompt}]
 )
@@ -35,28 +37,28 @@ response = client.chat.completions.create(
 data = json.loads(response.choices[0].message.content)
 specimen = data.get("specimen", {})
 
-# Automatically fetch the REAL photo from Wikipedia
+# Reliable fallback image if Wikipedia doesn't have one
+fallback_img = "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&auto=format&fit=crop&q=80"
 image_url = ""
-for search_term in [specimen.get("scientific_name"), specimen.get("name")]:
-    if not search_term:
+
+# Look up real photo on Wikipedia
+for query in [specimen.get("scientific_name"), specimen.get("name")]:
+    if not query:
         continue
     try:
-        wiki_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{search_term.replace(' ', '_')}"
+        clean_title = urllib.parse.quote(query.strip().replace(" ", "_"))
+        wiki_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{clean_title}"
         res = requests.get(wiki_url, headers={"User-Agent": "TRMNLBotanical/1.0"})
         if res.status_code == 200:
             thumb = res.json().get("thumbnail", {}).get("source")
             if thumb:
-                # Proxy through wsrv.nl so Wikipedia doesn't block TRMNL
-                image_url = f"https://wsrv.nl/?url={thumb}&w=400&output=png"
+                safe_thumb = urllib.parse.quote_plus(thumb)
+                image_url = f"https://wsrv.nl/?url={safe_thumb}&w=500&output=png"
                 break
     except Exception:
         pass
 
-# Fallback illustration if Wikipedia doesn't have an image
-if not image_url:
-    image_url = "https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Strongylodon_macrobotrys_Blanco2.256.png/400px-Strongylodon_macrobotrys_Blanco2.256.png&w=400&output=png"
-
-data["specimen"]["image_url"] = image_url
+data["specimen"]["image_url"] = image_url if image_url else fallback_img
 
 # Send to TRMNL
 requests.post(
