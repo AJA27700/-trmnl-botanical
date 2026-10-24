@@ -1,148 +1,134 @@
 import os
 import json
-import base64
 import random
+import urllib.parse
 import requests
 
 TRMNL_WEBHOOK_URL = os.environ.get("TRMNL_WEBHOOK_URL")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 
-CURATED_SPECIMENS = [
-    {
+# Randomize region prompt so Gemini picks a brand-new plant every single run
+BIODIVERSITY_HOTSPOTS = [
+    "Madagascar", "Socotra Island", "Amazon Rainforest", "Andean Cloud Forest",
+    "Borneo Rainforest", "Cape Floristic Region South Africa", "Namib Desert",
+    "Mexican Chihuahuan Desert", "Australian Outback", "Japanese Alps",
+    "Costa Rican Cloud Forest", "Philippine Archipelago", "Sumatran Jungle",
+    "Canary Islands", "Patagonian Steppe", "Himalayan Foothills", "New Caledonia"
+]
+
+specimen = None
+
+# 1. Ask Gemini 2.5 Flash for a plant/flower + a fun fact specifically about it
+if GEMINI_API_KEY:
+    try:
+        hotspot = random.choice(BIODIVERSITY_HOTSPOTS)
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        
+        prompt = f"""
+        Pick 1 striking, real wild flower OR unusual plant native to {hotspot}.
+        Respond ONLY with a valid JSON object (not a list) in this exact schema:
+        {{
+          "type": "FLOWER OF THE DAY or PLANT OF THE DAY",
+          "name": "Common Name",
+          "scientific_name": "Exact Scientific Binomial Name (Genus species)",
+          "family": "Botanical Family",
+          "region": "Specific Region, Country",
+          "coords": "XX°XX'N, XX°XX'E",
+          "biome": "Short Biome Name (max 22 chars)",
+          "realm": "Biogeographic Realm",
+          "status": "IUCN Status",
+          "description": "1-2 sentences describing what this specific plant looks like (max 135 chars).",
+          "fun_fact": "1 amazing fun fact specifically about this exact plant species (max 125 chars)."
+        }}
+        """
+
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "response_mime_type": "application/json",
+                "temperature": 1.0
+            }
+        }
+
+        res = requests.post(url, headers={"Content-Type": "application/json"}, json=payload, timeout=20)
+        if res.status_code == 200:
+            raw_text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw_text)
+            # Handle case where Gemini wraps the object in a list [...]
+            if isinstance(parsed, list) and len(parsed) > 0:
+                parsed = parsed[0]
+            if isinstance(parsed, dict) and parsed.get("scientific_name"):
+                specimen = parsed
+                print(f"Generated via Gemini: {specimen.get('name')} ({specimen.get('scientific_name')})")
+        else:
+            print(f"Gemini HTTP {res.status_code}: {res.text}")
+    except Exception as e:
+        print(f"Gemini error: {e}")
+
+# Fallback if Gemini key is missing
+if not specimen:
+    specimen = {
         "type": "FLOWER OF THE DAY",
         "name": "Bird of Paradise",
         "scientific_name": "Strelitzia reginae",
         "family": "Strelitziaceae",
         "region": "Eastern Cape, South Africa",
         "coords": "33°43'S, 25°40'E",
-        "lat": -33.7,
-        "lng": 25.6,
         "biome": "Coastal Bushveld",
         "realm": "Afrotropical",
         "status": "Least Concern",
-        "description": "An iconic crane-like flower featuring vibrant orange sepals and vivid blue petals rising from a boat-shaped spathe.",
-        "fun_fact": "It is pollinated by sunbirds that perch directly on the spathe; their weight pushes the petals open to coat their feet in pollen."
-    },
-    {
-        "type": "PLANT OF THE DAY",
-        "name": "Welwitschia",
-        "scientific_name": "Welwitschia mirabilis",
-        "family": "Welwitschiaceae",
-        "region": "Namib Desert, Namibia",
-        "coords": "20°26'S, 13°32'E",
-        "lat": -20.4,
-        "lng": 13.5,
-        "biome": "Hyper-Arid Fog Desert",
-        "realm": "Afrotropical",
-        "status": "Protected Living Fossil",
-        "description": "An ancient gymnosperm that grows only two lifelong leaves, frayed into ribbons by desert gales.",
-        "fun_fact": "Specimens can live over 2,000 years, surviving purely on morning ocean fog rather than rain."
+        "description": "An iconic crane-like flower with vibrant orange sepals and vivid blue petals rising from a boat-shaped spathe.",
+        "fun_fact": "Sunbirds perch on the rigid spathe to drink nectar; their weight pushes the petals open to dust their feet with pollen."
     }
-]
 
-specimen = None
+sci_name = specimen.get("scientific_name", "")
 
-# 1. Ask Gemini 2.5 Flash for botanical data
-if GEMINI_API_KEY:
-    try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-        
-        prompt = """
-        Pick 1 famous wild flower OR striking potted/botanical plant from around the world.
-        Respond ONLY with a valid JSON object in this exact schema:
-        {
-          "type": "FLOWER OF THE DAY or PLANT OF THE DAY",
-          "name": "Common Name",
-          "scientific_name": "Binomial Name",
-          "family": "Botanical Family",
-          "region": "City/Region, Country",
-          "coords": "XX°XX'N, XX°XX'E",
-          "lat": numeric latitude (float between -90 and 90),
-          "lng": numeric longitude (float between -180 and 180),
-          "biome": "Biome description",
-          "realm": "Biogeographic realm",
-          "status": "Conservation Status",
-          "description": "Max 150 chars description.",
-          "fun_fact": "Max 130 chars incredible fun fact."
-        }
-        """
-
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"response_mime_type": "application/json"}
-        }
-
-        res = requests.post(url, headers={"Content-Type": "application/json"}, json=payload, timeout=20)
-        if res.status_code == 200:
-            result_text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
-            specimen = json.loads(result_text)
-            print(f"Generated text for: {specimen.get('name')}")
-    except Exception as e:
-        print(f"Gemini text exception: {e}")
-
-if not specimen or not specimen.get("name"):
-    specimen = random.choice(CURATED_SPECIMENS)
-
-# 2. Calculate coordinate position for the map pin
+# 2. Get the GBIF Taxon Key for the Real World Distribution Heatmap
+taxon_key = 2760970  # Default: Strelitzia reginae
 try:
-    lat = float(specimen.get("lat", 0.0))
-    lng = float(specimen.get("lng", 0.0))
-except (ValueError, TypeError):
-    lat, lng = -20.4, 13.5
+    gbif_url = f"https://api.gbif.org/v1/species/match?kingdom=Plantae&name={urllib.parse.quote(sci_name)}"
+    gbif_res = requests.get(gbif_url, timeout=10).json()
+    if gbif_res.get("usageKey"):
+        taxon_key = gbif_res["usageKey"]
+        print(f"Matched GBIF Taxon Key: {taxon_key}")
+except Exception as e:
+    print(f"GBIF lookup error: {e}")
 
-specimen["map_x"] = max(4.0, min(96.0, round(((lng + 180.0) / 360.0) * 100.0, 1)))
-specimen["map_y"] = max(6.0, min(94.0, round(((90.0 - lat) / 180.0) * 100.0, 1)))
+specimen["taxon_key"] = taxon_key
 
-# 3. Read YOUR uploaded world map file directly from GitHub
-map_data = ""
-if os.path.exists("world_map.png"):
-    with open("world_map.png", "rb") as f:
-        map_data = f"data:image/png;base64,{base64.b64encode(f.read()).decode('utf-8')}"
-    print("Loaded world_map.png from repository!")
-elif os.path.exists("world_map.svg"):
-    with open("world_map.svg", "rb") as f:
-        map_data = f"data:image/svg+xml;base64,{base64.b64encode(f.read()).decode('utf-8')}"
-    print("Loaded world_map.svg from repository!")
-else:
-    print("Notice: world_map.png not found in repository root yet.")
-
-specimen["map_image"] = map_data
-
-# 4. Generate clean isolated plant image via Imagen 3
+# 3. Get a REAL Plant Photo from iNaturalist (Hosted on Amazon S3 - Never Blocked)
 image_url = ""
-if GEMINI_API_KEY:
+for query in [sci_name, specimen.get("name", "")]:
+    if not query or image_url:
+        continue
     try:
-        imagen_url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={GEMINI_API_KEY}"
-        img_prompt = (
-            f"Studio product photography of a healthy {specimen.get('name')} ({specimen.get('scientific_name')}), "
-            f"planted in a minimalist white ceramic pot, isolated on a completely pure solid white background, "
-            f"centered composition, no shadows, no background clutter, crisp edges, bright even lighting."
-        )
-        img_payload = {
-            "instances": [{"prompt": img_prompt}],
-            "parameters": {"sampleCount": 1, "aspectRatio": "3:4"}
-        }
-        img_res = requests.post(imagen_url, headers={"Content-Type": "application/json"}, json=img_payload, timeout=30)
-        if img_res.status_code == 200:
-            predictions = img_res.json().get("predictions", [])
-            if predictions and "bytesBase64Encoded" in predictions[0]:
-                image_url = f"data:image/jpeg;base64,{predictions[0]['bytesBase64Encoded']}"
-                print("Generated plant image via Imagen 3!")
+        inat_url = f"https://api.inaturalist.org/v1/taxa?q={urllib.parse.quote(query)}&per_page=1"
+        inat_res = requests.get(inat_url, timeout=10).json()
+        results = inat_res.get("results", [])
+        if results and results[0].get("default_photo"):
+            photo = results[0]["default_photo"].get("medium_url")
+            if photo:
+                image_url = photo
+                print(f"Found iNaturalist photo: {image_url}")
+                break
     except Exception as e:
-        print(f"Imagen exception: {e}")
+        print(f"iNaturalist lookup error: {e}")
 
 if not image_url:
-    fallback = "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&auto=format&fit=crop&q=80"
-    image_url = fallback
+    image_url = "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&q=80"
 
 specimen["image_url"] = image_url
 
-# 5. Send everything to TRMNL Webhook
+# 4. Send compact payload (< 1 KB) to TRMNL Webhook
 if TRMNL_WEBHOOK_URL:
-    requests.post(
+    webhook_body = {"merge_variables": {"specimen": specimen}}
+    payload_size = len(json.dumps(webhook_body))
+    print(f"Sending payload size: {payload_size} bytes (Limit is 2048 bytes)")
+
+    trmnl_res = requests.post(
         TRMNL_WEBHOOK_URL,
         headers={"Content-Type": "application/json"},
-        json={"merge_variables": {"specimen": specimen}},
-        timeout=20
+        json=webhook_body,
+        timeout=15
     )
-    print("Sent payload to TRMNL successfully!")
+    print(f"TRMNL Response: {trmnl_res.status_code} - {trmnl_res.text}")
