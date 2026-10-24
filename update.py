@@ -1,5 +1,6 @@
 import os
 import json
+import math
 import random
 import urllib.parse
 import requests
@@ -7,7 +8,6 @@ import requests
 TRMNL_WEBHOOK_URL = os.environ.get("TRMNL_WEBHOOK_URL")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 
-# Randomize region prompt so Gemini picks a brand-new plant every single run
 BIODIVERSITY_HOTSPOTS = [
     "Madagascar", "Socotra Island", "Amazon Rainforest", "Andean Cloud Forest",
     "Borneo Rainforest", "Cape Floristic Region South Africa", "Namib Desert",
@@ -16,9 +16,16 @@ BIODIVERSITY_HOTSPOTS = [
     "Canary Islands", "Patagonian Steppe", "Himalayan Foothills", "New Caledonia"
 ]
 
+def robinson_xy(lat, lng):
+    """Calibrated coordinate projection matching the uploaded Robinson world.svg"""
+    x_scale = 1.0 - 0.38 * (abs(lat) / 90.0) ** 1.65
+    x_pct = 47.4 + (lng / 360.0) * 98.5 * x_scale
+    y_pct = ((83.6 - lat) / 139.6) * 100.0
+    return round(max(3.0, min(97.0, x_pct)), 1), round(max(4.0, min(96.0, y_pct)), 1)
+
 specimen = None
 
-# 1. Ask Gemini 2.5 Flash for a plant/flower + a fun fact specifically about it
+# 1. Ask Gemini 2.5 Flash for a plant/flower + native hotspots
 if GEMINI_API_KEY:
     try:
         hotspot = random.choice(BIODIVERSITY_HOTSPOTS)
@@ -34,6 +41,8 @@ if GEMINI_API_KEY:
           "family": "Botanical Family",
           "region": "Specific Region, Country",
           "coords": "XX°XX'N, XX°XX'E",
+          "lat": numeric primary latitude (-55 to 80),
+          "lng": numeric primary longitude (-175 to 175),
           "biome": "Short Biome Name (max 22 chars)",
           "realm": "Biogeographic Realm",
           "status": "IUCN Status",
@@ -54,18 +63,14 @@ if GEMINI_API_KEY:
         if res.status_code == 200:
             raw_text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
             parsed = json.loads(raw_text)
-            # Handle case where Gemini wraps the object in a list [...]
             if isinstance(parsed, list) and len(parsed) > 0:
                 parsed = parsed[0]
             if isinstance(parsed, dict) and parsed.get("scientific_name"):
                 specimen = parsed
                 print(f"Generated via Gemini: {specimen.get('name')} ({specimen.get('scientific_name')})")
-        else:
-            print(f"Gemini HTTP {res.status_code}: {res.text}")
     except Exception as e:
         print(f"Gemini error: {e}")
 
-# Fallback if Gemini key is missing
 if not specimen:
     specimen = {
         "type": "FLOWER OF THE DAY",
@@ -74,6 +79,8 @@ if not specimen:
         "family": "Strelitziaceae",
         "region": "Eastern Cape, South Africa",
         "coords": "33°43'S, 25°40'E",
+        "lat": -33.7,
+        "lng": 25.6,
         "biome": "Coastal Bushveld",
         "realm": "Afrotropical",
         "status": "Least Concern",
@@ -83,20 +90,67 @@ if not specimen:
 
 sci_name = specimen.get("scientific_name", "")
 
-# 2. Get the GBIF Taxon Key for the Real World Distribution Heatmap
-taxon_key = 2760970  # Default: Strelitzia reginae
+# 2. Build Graduated Heatmap Circles (Varying Size & Opacity from Real GBIF Sightings)
+raw_coords = []
 try:
-    gbif_url = f"https://api.gbif.org/v1/species/match?kingdom=Plantae&name={urllib.parse.quote(sci_name)}"
-    gbif_res = requests.get(gbif_url, timeout=10).json()
-    if gbif_res.get("usageKey"):
-        taxon_key = gbif_res["usageKey"]
-        print(f"Matched GBIF Taxon Key: {taxon_key}")
+    gbif_match = requests.get(
+        f"https://api.gbif.org/v1/species/match?kingdom=Plantae&name={urllib.parse.quote(sci_name)}",
+        timeout=10
+    ).json()
+    taxon_key = gbif_match.get("usageKey")
+    if taxon_key:
+        occ_res = requests.get(
+            f"https://api.gbif.org/v1/occurrence/search?taxonKey={taxon_key}&hasCoordinate=true&limit=150",
+            timeout=10
+        ).json()
+        for rec in occ_res.get("results", []):
+            lat = rec.get("decimalLatitude")
+            lng = rec.get("decimalLongitude")
+            if lat is not None and lng is not None and -56 <= lat <= 83:
+                raw_coords.append((float(lat), float(lng)))
 except Exception as e:
-    print(f"GBIF lookup error: {e}")
+    print(f"GBIF occurrence lookup error: {e}")
 
-specimen["taxon_key"] = taxon_key
+# Fallback to primary coordinates if GBIF has no coordinate records
+if not raw_coords:
+    try:
+        base_lat = float(specimen.get("lat", -33.7))
+        base_lng = float(specimen.get("lng", 25.6))
+    except (ValueError, TypeError):
+        base_lat, base_lng = -33.7, 25.6
+    raw_coords = [(base_lat, base_lng)] * 10 + [(base_lat + 2.5, base_lng - 2.0)] * 4
 
-# 3. Get a REAL Plant Photo from iNaturalist (Hosted on Amazon S3 - Never Blocked)
+# Cluster sightings into regional cells and compute circle size & opacity
+clusters = {}
+for lat, lng in raw_coords:
+    key = (round(lat / 8.0) * 8.0, round(lng / 8.0) * 8.0)
+    if key not in clusters:
+        clusters[key] = {"lats": [], "lngs": [], "count": 0}
+    clusters[key]["lats"].append(lat)
+    clusters[key]["lngs"].append(lng)
+    clusters[key]["count"] += 1
+
+sorted_clusters = sorted(clusters.values(), key=lambda c: c["count"], reverse=True)[:5]
+max_count = sorted_clusters[0]["count"] if sorted_clusters else 1
+
+circles = []
+for idx, cl in enumerate(sorted_clusters):
+    avg_lat = sum(cl["lats"]) / len(cl["lats"])
+    avg_lng = sum(cl["lngs"]) / len(cl["lngs"])
+    x, y = robinson_xy(avg_lat, avg_lng)
+    ratio = cl["count"] / max_count
+    size = int(round(12 + 24 * (ratio ** 0.6)))
+    opacity = round(0.32 + 0.53 * ratio, 2)
+    # Add outer soft halo around the primary native range
+    if idx == 0:
+        circles.append({"x": x, "y": y, "s": int(size * 1.65), "o": 0.22})
+    circles.append({"x": x, "y": y, "s": size, "o": opacity})
+
+specimen["circles"] = circles
+specimen.pop("lat", None)
+specimen.pop("lng", None)
+
+# 3. Get Real Plant Photo from iNaturalist (Amazon S3)
 image_url = ""
 for query in [sci_name, specimen.get("name", "")]:
     if not query or image_url:
@@ -109,22 +163,19 @@ for query in [sci_name, specimen.get("name", "")]:
             photo = results[0]["default_photo"].get("medium_url")
             if photo:
                 image_url = photo
-                print(f"Found iNaturalist photo: {image_url}")
                 break
-    except Exception as e:
-        print(f"iNaturalist lookup error: {e}")
+    except Exception:
+        pass
 
 if not image_url:
     image_url = "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&q=80"
 
 specimen["image_url"] = image_url
 
-# 4. Send compact payload (< 1 KB) to TRMNL Webhook
+# 4. Send compact payload (~950 bytes) to TRMNL Webhook
 if TRMNL_WEBHOOK_URL:
     webhook_body = {"merge_variables": {"specimen": specimen}}
-    payload_size = len(json.dumps(webhook_body))
-    print(f"Sending payload size: {payload_size} bytes (Limit is 2048 bytes)")
-
+    print(f"Payload size: {len(json.dumps(webhook_body))} bytes")
     trmnl_res = requests.post(
         TRMNL_WEBHOOK_URL,
         headers={"Content-Type": "application/json"},
