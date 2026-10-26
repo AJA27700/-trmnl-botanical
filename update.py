@@ -224,5 +224,3 @@ if not trmnl_res.ok:
     fail(f"TRMNL rejected the payload (HTTP {trmnl_res.status_code}).")
  
 print(f"Done: {specimen.get('name')} pushed to TRMNL.")
- 
-Claude finished the response
