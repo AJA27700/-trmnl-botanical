@@ -1,0 +1,1054 @@
+[
+ {
+  "common": "Sunflower",
+  "scientific": "Helianthus annuus",
+  "kind": "Flower",
+  "description": "Tall annual with huge golden flower heads, native to North America and grown worldwide for seeds and oil.",
+  "fact": "Young sunflowers track the sun from east to west each day and swing back overnight. Once mature, the flower heads stop moving and mostly face east."
+ },
+ {
+  "common": "Dog Rose",
+  "scientific": "Rosa canina",
+  "kind": "Flower",
+  "description": "A scrambling wild rose with pale pink flowers and red hips, native to Europe, northwest Africa and western Asia.",
+  "fact": "Its hips are packed with vitamin C. During WWII, British volunteers gathered tons of wild rose hips to make syrup for children."
+ },
+ {
+  "common": "Sacred Lotus",
+  "scientific": "Nelumbo nucifera",
+  "kind": "Flower",
+  "description": "An aquatic plant with large pink or white flowers held above round leaves, native to Asia and northern Australia.",
+  "fact": "A lotus seed found in a dry Chinese lakebed sprouted after about 1,300 years. Its leaves stay spotless because microscopic wax bumps make water roll off."
+ },
+ {
+  "common": "Garden Tulip",
+  "scientific": "Tulipa gesneriana",
+  "kind": "Flower",
+  "description": "A spring bulb with cup-shaped blooms, bred from wild tulips of Central Asia and Turkey.",
+  "fact": "During 1630s tulip mania, single bulbs of streaked tulips sold for more than a craftsman earned in a year. The prized streaks were caused by a virus."
+ },
+ {
+  "common": "English Lavender",
+  "scientific": "Lavandula angustifolia",
+  "kind": "Flower",
+  "description": "A fragrant evergreen shrub with spikes of purple flowers, native to the western Mediterranean.",
+  "fact": "Lavender belongs to the mint family, alongside basil, sage and rosemary. Its scent comes from oil glands on tiny hairs covering the flowers and leaves."
+ },
+ {
+  "common": "Titan Arum",
+  "scientific": "Amorphophallus titanum",
+  "kind": "Flower",
+  "photo": 1731497,
+  "description": "A giant aroid from the rainforests of Sumatra that grows from an enormous underground corm.",
+  "fact": "Its flower spike can top 3 m and smells like rotting meat. The spike heats itself up to spread the stench to carrion beetles and flies."
+ },
+ {
+  "common": "Corpse Flower",
+  "scientific": "Rafflesia arnoldii",
+  "kind": "Flower",
+  "inat": "Rafflesia arnoldi",
+  "description": "A parasitic plant of Sumatra and Borneo, seen only when its huge rust-red flower bursts open.",
+  "fact": "It makes the largest single flower on Earth, up to about 1 m across, but has no leaves, stems or roots. It lives hidden inside jungle vines as a parasite."
+ },
+ {
+  "common": "Venus Flytrap",
+  "scientific": "Dionaea muscipula",
+  "kind": "Carnivorous",
+  "description": "A small carnivorous plant with hinged, toothed leaf traps, native to coastal bogs of the Carolinas.",
+  "fact": "A trap only snaps shut if its trigger hairs are touched twice within about 20 seconds, so raindrops don't fool it. It grows wild only in the Carolinas."
+ },
+ {
+  "common": "Common Daisy",
+  "scientific": "Bellis perennis",
+  "kind": "Flower",
+  "description": "A low lawn flower with white petals and a yellow center, native to Europe and now found worldwide.",
+  "fact": "Daisy comes from 'day's eye', because the flower opens at dawn and closes at dusk. Each flower head is really hundreds of tiny florets."
+ },
+ {
+  "common": "Dandelion",
+  "scientific": "Taraxacum officinale",
+  "kind": "Flower",
+  "description": "A familiar perennial with yellow flower heads and puffball seed clocks, native to Eurasia.",
+  "fact": "Each seed's fluffy parachute creates a stable ring of swirling air above it, a flight trick first described in 2018. Seeds can drift for kilometers."
+ },
+ {
+  "common": "Corn Poppy",
+  "scientific": "Papaver rhoeas",
+  "kind": "Flower",
+  "photo": 18496040,
+  "description": "An annual with papery scarlet flowers, a classic weed of grain fields across Europe and Asia.",
+  "fact": "Its seeds can lie dormant in soil for decades and sprout when the ground is churned up, which is why poppies bloomed across WWI battlefields."
+ },
+ {
+  "common": "Bird of Paradise",
+  "scientific": "Strelitzia reginae",
+  "kind": "Flower",
+  "photo": 232773100,
+  "description": "A clump-forming perennial with orange and blue bird-like flowers, native to South Africa.",
+  "fact": "When a sunbird perches on its blue petals, they split open and dust the bird's feet with pollen. It's named after Queen Charlotte of Mecklenburg-Strelitz."
+ },
+ {
+  "common": "Moth Orchid",
+  "scientific": "Phalaenopsis amabilis",
+  "kind": "Flower",
+  "description": "An epiphytic orchid with flat white flowers on arching stems, native from Southeast Asia to Australia.",
+  "fact": "Orchid seeds are dust-fine and carry almost no food, so they need a fungal partner to sprout. This one is a national flower of Indonesia."
+ },
+ {
+  "common": "Vanilla Orchid",
+  "scientific": "Vanilla planifolia",
+  "kind": "Flower",
+  "photo": 130156340,
+  "description": "A climbing orchid vine whose cured seed pods give us vanilla, native to Mexico and Central America.",
+  "fact": "Outside Mexico, vanilla flowers must be pollinated by hand, a method invented in 1841 by Edmond Albius, a 12-year-old enslaved boy on Réunion."
+ },
+ {
+  "common": "Saffron Crocus",
+  "scientific": "Crocus sativus",
+  "kind": "Flower",
+  "description": "An autumn crocus with lilac petals, unknown in the wild and grown for its red stigmas.",
+  "fact": "Each flower gives just three red threads. It takes around 150,000 flowers, all picked by hand, to make a single kilogram of saffron."
+ },
+ {
+  "common": "Foxglove",
+  "scientific": "Digitalis purpurea",
+  "kind": "Flower",
+  "description": "A tall biennial with spires of tubular purple flowers, native to woods and heaths of western Europe.",
+  "fact": "Every part is poisonous, yet its compounds became a heart medicine after William Withering described them in 1785. Digitalis drugs are still prescribed."
+ },
+ {
+  "common": "Arabian Jasmine",
+  "scientific": "Jasminum sambac",
+  "kind": "Flower",
+  "description": "An evergreen climbing shrub with sweetly scented white flowers, native to South Asia.",
+  "fact": "Its blossoms open in the evening and smell strongest at night. Known as sampaguita, it's the national flower of the Philippines."
+ },
+ {
+  "common": "Chinese Hibiscus",
+  "scientific": "Hibiscus rosa-sinensis",
+  "kind": "Flower",
+  "description": "A tropical evergreen shrub with large, showy flowers in red, pink or yellow, grown across the tropics.",
+  "fact": "Each flower usually lasts a single day. Its crushed petals were once used to polish shoes, earning it the nickname 'shoeblack plant'."
+ },
+ {
+  "common": "Japanese Cherry",
+  "scientific": "Prunus serrulata",
+  "kind": "Tree",
+  "description": "A flowering cherry with clouds of pink or white spring blossom, native to Japan, Korea and China.",
+  "fact": "Kyoto's records of cherry blossom dates go back to the year 812, one of the longest climate records on Earth. They now show blooms arriving earlier."
+ },
+ {
+  "common": "Lily of the Valley",
+  "scientific": "Convallaria majalis",
+  "kind": "Flower",
+  "description": "A woodland perennial with arching sprays of tiny white bells, native to the cool Northern Hemisphere.",
+  "fact": "Despite its sweet scent, it's highly toxic, with heart-affecting compounds. In France, sprigs are given as good-luck gifts every May 1."
+ },
+ {
+  "common": "Edelweiss",
+  "scientific": "Leontopodium nivale subsp. alpinum",
+  "kind": "Flower",
+  "inat": "Leontopodium nivale alpinum",
+  "description": "A small alpine daisy with star-shaped, white woolly flower heads, native to Europe's mountains.",
+  "fact": "Its dense white wool shields it from cold, wind and harsh UV high in the Alps. Those hairs even absorb UV light, acting like built-in sunscreen."
+ },
+ {
+  "common": "Bluebell",
+  "scientific": "Hyacinthoides non-scripta",
+  "kind": "Flower",
+  "description": "A spring bulb with nodding violet-blue bells on one-sided stems, native to Atlantic Europe's woods.",
+  "fact": "Britain holds a large share of the world's bluebells. They're a sign of ancient woodland, and digging up wild bulbs for sale is illegal there."
+ },
+ {
+  "common": "Snowdrop",
+  "scientific": "Galanthus nivalis",
+  "kind": "Flower",
+  "description": "A small bulb with nodding white flowers in late winter, native to central and southern Europe.",
+  "fact": "Snowdrops contain galantamine, a compound now used to treat Alzheimer's disease. They bloom so early they can push up through snow."
+ },
+ {
+  "common": "Mexican Marigold",
+  "scientific": "Tagetes erecta",
+  "kind": "Flower",
+  "description": "A sturdy annual with pom-pom orange and yellow flowers, native to Mexico and Central America.",
+  "fact": "Called cempasúchil in Mexico, its orange blooms cover Día de Muertos altars. Their color and scent are said to guide the spirits home."
+ },
+ {
+  "common": "Chrysanthemum",
+  "scientific": "Chrysanthemum morifolium",
+  "kind": "Flower",
+  "photo": 53487018,
+  "description": "A garden perennial bred in China over centuries, blooming in autumn in many forms and colors.",
+  "fact": "The chrysanthemum is the emblem of Japan's imperial family, whose seat is called the Chrysanthemum Throne. It was first cultivated in China."
+ },
+ {
+  "common": "Chinese Peony",
+  "scientific": "Paeonia lactiflora",
+  "kind": "Flower",
+  "photo": 33183314,
+  "description": "A perennial with big, fragrant, many-petaled flowers, native to northern China, Mongolia and Siberia.",
+  "fact": "Ants swarm peony buds for sugary nectar on the outside. Despite the old myth, the flowers open just fine without them."
+ },
+ {
+  "common": "Southern Magnolia",
+  "scientific": "Magnolia grandiflora",
+  "kind": "Tree",
+  "description": "An evergreen tree with glossy leaves and huge creamy-white flowers, native to the southeastern US.",
+  "fact": "Magnolias are an ancient lineage pollinated largely by beetles, which is why their flowers are so tough. Fossil relatives date back about 100 million years."
+ },
+ {
+  "common": "Giant Water Lily",
+  "scientific": "Victoria amazonica",
+  "kind": "Flower",
+  "description": "A giant water lily with rimmed floating pads and night-blooming flowers, native to the Amazon basin.",
+  "fact": "Its pads can reach 3 m across and hold a small child. The ribbed underside inspired the iron frame of London's Crystal Palace."
+ },
+ {
+  "common": "Purple Passionflower",
+  "scientific": "Passiflora incarnata",
+  "kind": "Flower",
+  "description": "A climbing vine with intricate purple-fringed flowers and edible fruit, native to the southeastern US.",
+  "fact": "Spanish missionaries saw symbols of Christ's Passion in its parts, from the crown of thorns to the nails, which is how it got its name."
+ },
+ {
+  "common": "Morning Glory",
+  "scientific": "Ipomoea purpurea",
+  "kind": "Flower",
+  "description": "A twining annual vine with trumpet-shaped purple, pink or white flowers, native to Mexico.",
+  "fact": "Each flower opens at dawn and wilts by afternoon, living a single day. Ipomoea means 'worm-like' in Greek, after its twining stems."
+ },
+ {
+  "common": "Bougainvillea",
+  "scientific": "Bougainvillea spectabilis",
+  "kind": "Flower",
+  "inat": "Bougainvillea",
+  "description": "A thorny climbing shrub smothered in vivid magenta bracts, native to Brazil.",
+  "fact": "The bright 'petals' are papery bracts; the true flowers are the tiny white tubes inside. Jeanne Baret, the first woman to sail around the world, likely collected it."
+ },
+ {
+  "common": "Calla Lily",
+  "scientific": "Zantedeschia aethiopica",
+  "kind": "Flower",
+  "description": "A perennial with arrow-shaped leaves and a white flower-like spathe, native to southern Africa.",
+  "fact": "It isn't a true lily. The white 'flower' is a modified leaf called a spathe, wrapped around a spike of tiny real flowers."
+ },
+ {
+  "common": "Bigleaf Hydrangea",
+  "scientific": "Hydrangea macrophylla",
+  "kind": "Flower",
+  "description": "A deciduous shrub with big mophead or lacecap flower clusters, native to Japan.",
+  "fact": "Its color is a soil test: aluminum available in acidic soil turns blooms blue, while alkaline soil keeps them pink."
+ },
+ {
+  "common": "Bearded Iris",
+  "scientific": "Iris germanica",
+  "kind": "Flower",
+  "description": "A garden iris with ruffled, bearded flowers rising from thick rhizomes, long grown around the Mediterranean.",
+  "fact": "Its dried roots become orris, a violet-scented perfume ingredient that must age for years. Iris was the Greek goddess of the rainbow."
+ },
+ {
+  "common": "Frangipani",
+  "scientific": "Plumeria rubra",
+  "kind": "Flower",
+  "description": "A small tropical tree with waxy, fragrant flowers used in leis, native from Mexico to northern South America.",
+  "fact": "It's most fragrant at night to lure sphinx moths, but its flowers hold no nectar. The moths visit and leave empty-handed."
+ },
+ {
+  "common": "Carnation",
+  "scientific": "Dianthus caryophyllus",
+  "kind": "Flower",
+  "description": "A perennial with fringed, clove-scented flowers, native to the Mediterranean region.",
+  "fact": "Dianthus roughly means 'flower of the gods' in Greek. Carnations were the original flower of Mother's Day in the United States."
+ },
+ {
+  "common": "Zinnia",
+  "scientific": "Zinnia elegans",
+  "kind": "Flower",
+  "description": "A cheerful annual with bright, daisy-like flowers loved by butterflies, native to Mexico.",
+  "fact": "In January 2016, a zinnia became the first flower to bloom on the International Space Station, nursed back from mold by astronaut Scott Kelly."
+ },
+ {
+  "common": "Snapdragon",
+  "scientific": "Antirrhinum majus",
+  "kind": "Flower",
+  "description": "A perennial with spikes of dragon-mouthed flowers, native to rocky places in the western Mediterranean.",
+  "fact": "Its flowers are clamped shut, so only bees heavy enough, like bumblebees, can pry them open. Squeeze the sides and the 'dragon' opens its mouth."
+ },
+ {
+  "common": "Columbine",
+  "scientific": "Aquilegia vulgaris",
+  "kind": "Flower",
+  "description": "A woodland perennial with nodding, spurred flowers in blue, purple or pink, native to Europe.",
+  "fact": "Columbine comes from the Latin for 'dove', since the flower resembles five doves huddled together. Its long spurs hold nectar for bumblebees."
+ },
+ {
+  "common": "Wild Pansy",
+  "scientific": "Viola tricolor",
+  "kind": "Flower",
+  "description": "A small wildflower with purple, yellow and white faces, native to Europe and a parent of the garden pansy.",
+  "fact": "Pansy comes from the French pensée, 'thought'. In A Midsummer Night's Dream, its juice is the love potion that causes all the trouble."
+ },
+ {
+  "common": "Japanese Camellia",
+  "scientific": "Camellia japonica",
+  "kind": "Flower",
+  "photo": 250980259,
+  "description": "An evergreen shrub with glossy leaves and rose-like winter flowers, native to Japan, Korea and China.",
+  "fact": "Camellias bloom in the depths of winter, and their flowers often drop whole instead of shedding petals. The tea plant is a close cousin."
+ },
+ {
+  "common": "Chinese Wisteria",
+  "scientific": "Wisteria sinensis",
+  "kind": "Flower",
+  "photo": 74403289,
+  "description": "A woody climbing vine with long hanging clusters of fragrant lilac flowers, native to China.",
+  "fact": "Wisteria vines can live for well over a century. One in Sierra Madre, California, has been called the world's largest flowering plant."
+ },
+ {
+  "common": "Heather",
+  "scientific": "Calluna vulgaris",
+  "kind": "Flower",
+  "description": "A low evergreen shrub with tiny pink-purple flowers that carpets moors and heaths across Europe.",
+  "fact": "Heather was once used for brooms, thatch and bedding. Bees turn it into a honey so thick it sets like jelly until stirred."
+ },
+ {
+  "common": "King Protea",
+  "scientific": "Protea cynaroides",
+  "kind": "Flower",
+  "description": "An evergreen shrub with giant artichoke-like flower heads, native to South Africa's fynbos.",
+  "fact": "South Africa's national flower has heads up to 30 cm wide. It survives wildfires by resprouting from a thick underground stem."
+ },
+ {
+  "common": "Garden Lupin",
+  "scientific": "Lupinus polyphyllus",
+  "kind": "Flower",
+  "description": "A perennial with tall spires of pea-like flowers, native to western North America.",
+  "fact": "Lupins partner with root bacteria that pull nitrogen from the air, letting them thrive in poor soil. They've run wild across New Zealand's riverbeds."
+ },
+ {
+  "common": "Cornflower",
+  "scientific": "Centaurea cyanus",
+  "kind": "Flower",
+  "description": "An annual with vivid blue fringed flowers, once a common weed of grain fields across Europe.",
+  "fact": "Its vivid blue comes from protocyanin, a pigment bundled with metal ions. The cornflower is Estonia's national flower."
+ },
+ {
+  "common": "Water Forget-me-not",
+  "scientific": "Myosotis scorpioides",
+  "kind": "Flower",
+  "description": "A small perennial of wet places with sky-blue, yellow-eyed flowers, native to Europe and Asia.",
+  "fact": "Myosotis means 'mouse's ear' in Greek, after its small, fuzzy leaves. Its flowers start pink and turn blue as they open."
+ },
+ {
+  "common": "Hyacinth",
+  "scientific": "Hyacinthus orientalis",
+  "kind": "Flower",
+  "photo": 44584141,
+  "description": "A spring bulb with dense spikes of intensely fragrant flowers, native to Turkey and the Levant.",
+  "fact": "In Greek myth, the flower sprang from the blood of Hyacinthus, a youth killed by a stray discus. Its bulbs can irritate bare skin."
+ },
+ {
+  "common": "Wild Daffodil",
+  "scientific": "Narcissus pseudonarcissus",
+  "kind": "Flower",
+  "description": "A spring bulb with yellow trumpet flowers, native to woods and meadows of western Europe.",
+  "fact": "Daffodil stems leak a sap that makes other cut flowers wilt, so florists soak them separately before mixing bouquets."
+ },
+ {
+  "common": "Poinsettia",
+  "scientific": "Euphorbia pulcherrima",
+  "kind": "Flower",
+  "photo": 367238379,
+  "description": "A shrub with brilliant red bracts in winter, native to the Pacific slopes of Mexico.",
+  "fact": "Named for Joel Poinsett, the first US minister to Mexico. Its red 'petals' are leaves, and it isn't deadly poisonous despite the myth."
+ },
+ {
+  "common": "Primrose",
+  "scientific": "Primula vulgaris",
+  "kind": "Flower",
+  "description": "A low perennial with pale yellow flowers in early spring, native to western and southern Europe.",
+  "fact": "Primroses come in two forms, 'pin' and 'thrum', with styles of different lengths. Darwin used them to show how plants avoid inbreeding."
+ },
+ {
+  "common": "Common Lilac",
+  "scientific": "Syringa vulgaris",
+  "kind": "Flower",
+  "description": "A deciduous shrub with fragrant purple or white flower clusters, native to the rocky hills of the Balkans.",
+  "fact": "Lilac is a member of the olive family. The purple lilac is New Hampshire's state flower, chosen as a symbol of the state's hardy character."
+ },
+ {
+  "common": "Pontic Rhododendron",
+  "scientific": "Rhododendron ponticum",
+  "kind": "Flower",
+  "description": "An evergreen shrub with purple flower clusters, native to the Black Sea region and Iberia.",
+  "fact": "Its nectar can make 'mad honey', which causes dizziness. In 401 BC, Xenophon's Greek soldiers fell ill after eating it near the Black Sea."
+ },
+ {
+  "common": "Bee Orchid",
+  "scientific": "Ophrys apifera",
+  "kind": "Flower",
+  "description": "A European orchid whose furry, patterned lip looks remarkably like a bee.",
+  "fact": "Its flower mimics a female bee to lure males in. In northern Europe, those bees are missing, so it mostly pollinates itself."
+ },
+ {
+  "common": "Ghost Orchid",
+  "scientific": "Dendrophylax lindenii",
+  "kind": "Flower",
+  "description": "A rare, leafless orchid with ghostly white flowers, found only in Florida and Cuba.",
+  "fact": "It has no leaves. Its green roots cling to trees in Florida and Cuban swamps and do all the photosynthesis."
+ },
+ {
+  "common": "Welwitschia",
+  "scientific": "Welwitschia mirabilis",
+  "kind": "Desert plant",
+  "description": "A strange desert gymnosperm with two strap-like leaves, found only in the Namib of Namibia and Angola.",
+  "fact": "It grows just two leaves in its whole life, which can top 1,000 years. They keep growing from the base, fraying in the Namib Desert wind."
+ },
+ {
+  "common": "Queen of the Andes",
+  "scientific": "Puya raimondii",
+  "kind": "Flower",
+  "description": "A giant bromeliad of the high Andes of Peru and Bolivia, with a huge rosette of spiny leaves.",
+  "fact": "It can take 80 years or more to flower, then sends up a spike up to 10 m tall bearing thousands of blossoms before it dies."
+ },
+ {
+  "common": "Giant Sequoia",
+  "scientific": "Sequoiadendron giganteum",
+  "kind": "Tree",
+  "photo": 20509234,
+  "description": "A colossal conifer with spongy red bark, growing in groves on California's Sierra Nevada.",
+  "fact": "General Sherman, a giant sequoia, is the largest tree on Earth by volume. Sequoia cones often need the heat of fire to open and release seeds."
+ },
+ {
+  "common": "Coast Redwood",
+  "scientific": "Sequoia sempervirens",
+  "kind": "Tree",
+  "description": "The tallest tree species on Earth, a conifer of the foggy coast of California and southern Oregon.",
+  "fact": "Hyperion, a coast redwood in California, is the tallest known living tree at about 116 m. Its exact location is kept secret to protect it."
+ },
+ {
+  "common": "Ginkgo",
+  "scientific": "Ginkgo biloba",
+  "kind": "Tree",
+  "description": "A tree with fan-shaped leaves that turn gold in fall, the last of an ancient lineage, native to China.",
+  "fact": "A living fossil nearly unchanged for 200 million years. Several ginkgo trees survived the 1945 Hiroshima atomic blast and still grow there."
+ },
+ {
+  "common": "African Baobab",
+  "scientific": "Adansonia digitata",
+  "kind": "Tree",
+  "description": "A massive, long-lived tree with a swollen trunk, native to the savannas of sub-Saharan Africa.",
+  "fact": "It stores thousands of liters of water in its swollen trunk. Hollow baobabs have served as shelters, storehouses and even a pub."
+ },
+ {
+  "common": "Bristlecone Pine",
+  "scientific": "Pinus longaeva",
+  "kind": "Tree",
+  "description": "A gnarled, slow-growing pine of high, dry mountains in California, Nevada and Utah.",
+  "fact": "Methuselah, a bristlecone pine in California's White Mountains, is over 4,800 years old. It was already growing before Egypt's first pyramids rose."
+ },
+ {
+  "common": "Dragon's Blood Tree",
+  "scientific": "Dracaena cinnabari",
+  "kind": "Tree",
+  "description": "An umbrella-shaped tree endemic to the Socotra archipelago in the Arabian Sea.",
+  "fact": "Found only on Socotra, Yemen, it bleeds a deep red resin prized since ancient times as dye, varnish and medicine."
+ },
+ {
+  "common": "Banyan",
+  "scientific": "Ficus benghalensis",
+  "kind": "Tree",
+  "description": "A huge fig tree that spreads by aerial prop roots, native to the Indian subcontinent.",
+  "fact": "India's national tree drops roots from its branches that become new trunks. The Great Banyan in Kolkata covers about 1.9 hectares."
+ },
+ {
+  "common": "Sugar Maple",
+  "scientific": "Acer saccharum",
+  "kind": "Tree",
+  "description": "A large maple famous for blazing fall color and sweet sap, native to eastern North America.",
+  "fact": "It takes about 40 liters of sap to boil down 1 liter of maple syrup. Sap flows best when freezing nights alternate with warm days."
+ },
+ {
+  "common": "English Oak",
+  "scientific": "Quercus robur",
+  "kind": "Tree",
+  "photo": 654174819,
+  "description": "A broad, long-lived oak with lobed leaves and acorns on long stalks, native to Europe.",
+  "fact": "A single mature oak supports over 2,000 species, from insects and birds to fungi and lichens. It can live for more than 1,000 years."
+ },
+ {
+  "common": "Olive",
+  "scientific": "Olea europaea",
+  "kind": "Tree",
+  "description": "A gnarled evergreen tree with silvery leaves, grown for olives and oil around the Mediterranean.",
+  "fact": "Some olive trees around the Mediterranean are thought to be over 2,000 years old and still bear fruit. An olive branch has meant peace since antiquity."
+ },
+ {
+  "common": "Weeping Willow",
+  "scientific": "Salix babylonica",
+  "kind": "Tree",
+  "description": "A fast-growing tree with long, sweeping branches, native to northern China.",
+  "fact": "Willow bark contains salicin, the natural compound behind the invention of aspirin. People chewed it for pain for thousands of years."
+ },
+ {
+  "common": "Quaking Aspen",
+  "scientific": "Populus tremuloides",
+  "kind": "Tree",
+  "photo": 704870835,
+  "description": "A slender, white-barked tree with trembling leaves, the most widespread tree in North America.",
+  "fact": "Pando, an aspen grove in Utah, is a single organism: about 47,000 trunks sharing one root system. Its leaves tremble in the slightest breeze."
+ },
+ {
+  "common": "Cacao",
+  "scientific": "Theobroma cacao",
+  "kind": "Tree",
+  "description": "A small understory tree of tropical America whose seeds become cocoa and chocolate.",
+  "fact": "Its flowers sprout straight from the trunk and are pollinated mostly by tiny midges. Theobroma means 'food of the gods'."
+ },
+ {
+  "common": "Arabica Coffee",
+  "scientific": "Coffea arabica",
+  "kind": "Shrub",
+  "description": "An evergreen shrub with fragrant white flowers and red cherries, native to Ethiopia's highlands.",
+  "fact": "Coffee flowers lace their nectar with caffeine, which helps bees remember them and come back. Arabica comes from Ethiopia's highlands."
+ },
+ {
+  "common": "Tea Plant",
+  "scientific": "Camellia sinensis",
+  "kind": "Shrub",
+  "description": "An evergreen shrub whose leaves are made into tea, native to southern China and Southeast Asia.",
+  "fact": "Green, black, white and oolong tea all come from this one plant. The difference is how the leaves are withered, rolled and oxidized."
+ },
+ {
+  "common": "Japanese Maple",
+  "scientific": "Acer palmatum",
+  "kind": "Tree",
+  "description": "A graceful small tree with deeply lobed leaves, native to Japan, Korea and China.",
+  "fact": "Gardeners have named over 1,000 cultivars, with leaves from lacy threads to broad hands in red, green, purple and variegated."
+ },
+ {
+  "common": "Monkey Puzzle",
+  "scientific": "Araucaria araucana",
+  "kind": "Tree",
+  "description": "A spiky-leaved conifer with symmetrical branches, native to the Andes of Chile and Argentina.",
+  "fact": "Its lineage dates to the age of dinosaurs. Its seeds, called piñones, were a staple food of Chile's Pehuenche people."
+ },
+ {
+  "common": "Jacaranda",
+  "scientific": "Jacaranda mimosifolia",
+  "kind": "Tree",
+  "photo": 46237883,
+  "description": "A tree with fern-like leaves and masses of lavender-blue flowers, native to Bolivia and Argentina.",
+  "fact": "Pretoria is nicknamed 'Jacaranda City' for the tens of thousands of trees that turn its streets purple every spring."
+ },
+ {
+  "common": "Tasmanian Blue Gum",
+  "scientific": "Eucalyptus globulus",
+  "kind": "Tree",
+  "photo": 13601383,
+  "description": "A tall, aromatic evergreen tree with peeling bark, native to Tasmania and southeastern Australia.",
+  "fact": "Koalas can eat its leaves despite their toxic oils. Those oils also make eucalyptus forests some of the most flammable on Earth."
+ },
+ {
+  "common": "Silver Birch",
+  "scientific": "Betula pendula",
+  "kind": "Tree",
+  "description": "A slender tree with white peeling bark and drooping twigs, native to Europe and Asia.",
+  "fact": "Its white bark reflects sunlight to keep the trunk from overheating. Medieval Novgorodians wrote letters on strips of birch bark."
+ },
+ {
+  "common": "Cork Oak",
+  "scientific": "Quercus suber",
+  "kind": "Tree",
+  "photo": 31034709,
+  "description": "An evergreen oak with thick, spongy bark, native to the western Mediterranean.",
+  "fact": "Its bark is stripped every nine years or so without harming the tree. Portugal produces about half of the world's cork."
+ },
+ {
+  "common": "Rainbow Eucalyptus",
+  "scientific": "Eucalyptus deglupta",
+  "kind": "Tree",
+  "description": "A tall tropical tree with multicolored bark, native to New Guinea, Indonesia and the Philippines.",
+  "fact": "Its bark peels in strips, revealing bright green that ages to blue, purple, orange and maroon. It's the only eucalyptus native north of the equator."
+ },
+ {
+  "common": "Red Mangrove",
+  "scientific": "Rhizophora mangle",
+  "kind": "Tree",
+  "description": "A coastal tree on arching stilt roots, forming mangroves on tropical shores of the Americas and West Africa.",
+  "fact": "Its seeds sprout while still on the tree, then drop into the water and can float for months before taking root on a new shore."
+ },
+ {
+  "common": "Coconut Palm",
+  "scientific": "Cocos nucifera",
+  "kind": "Tree",
+  "description": "A tall palm of tropical coasts worldwide, grown for coconuts, oil, fiber and timber.",
+  "fact": "Coconuts can float for months across oceans and still sprout, which helped the palm spread across the tropics."
+ },
+ {
+  "common": "Date Palm",
+  "scientific": "Phoenix dactylifera",
+  "kind": "Tree",
+  "description": "A tall palm grown for its sweet fruit in desert oases from North Africa to the Middle East.",
+  "fact": "In 2005, scientists sprouted a date palm from a 2,000-year-old seed found at Masada. They named it Methuselah, and it later fathered fruit."
+ },
+ {
+  "common": "Joshua Tree",
+  "scientific": "Yucca brevifolia",
+  "kind": "Tree",
+  "description": "A tree-like yucca with shaggy, spiky branches, native to the Mojave Desert.",
+  "fact": "It depends entirely on yucca moths for pollination, and the moths lay their eggs only in its flowers. Neither can survive without the other."
+ },
+ {
+  "common": "Apple",
+  "scientific": "Malus domestica",
+  "kind": "Tree",
+  "description": "A fruit tree with pink-white spring blossom, descended from wild apples of Central Asia.",
+  "fact": "Apples come from wild forests in Kazakhstan. Seeds don't grow true to type, so every Honeycrisp tree is grafted from the original."
+ },
+ {
+  "common": "Lemon",
+  "scientific": "Citrus limon",
+  "kind": "Tree",
+  "photo": 2548584,
+  "description": "A small evergreen citrus tree with fragrant flowers and sour yellow fruit, originally from Asia.",
+  "fact": "The lemon is a hybrid, mostly of bitter orange and citron. British sailors were issued citrus juice to prevent scurvy, earning the nickname 'limeys'."
+ },
+ {
+  "common": "Banana",
+  "scientific": "Musa acuminata",
+  "kind": "Herb",
+  "description": "A giant tropical herb from Southeast Asia and New Guinea, the main parent of edible bananas.",
+  "fact": "Banana plants aren't trees but giant herbs, and bananas are botanically berries. Most exported bananas are clones of one variety, the Cavendish."
+ },
+ {
+  "common": "Moso Bamboo",
+  "scientific": "Phyllostachys edulis",
+  "kind": "Grass",
+  "description": "A giant timber bamboo native to China and Taiwan, grown for building material and edible shoots.",
+  "fact": "Bamboo is a grass, and some species can grow nearly 1 m in a single day, making them among the fastest-growing plants on Earth."
+ },
+ {
+  "common": "Sweet Basil",
+  "scientific": "Ocimum basilicum",
+  "kind": "Herb",
+  "description": "An aromatic annual herb in the mint family, native to tropical Asia and Africa.",
+  "fact": "Basil comes from the Greek basilikon, meaning 'royal'. It's a member of the mint family, which is why its stems are square."
+ },
+ {
+  "common": "Peppermint",
+  "scientific": "Mentha piperita",
+  "kind": "Herb",
+  "description": "An aromatic perennial of damp places, a hybrid mint grown for its menthol-rich leaves.",
+  "fact": "Peppermint is a natural hybrid of watermint and spearmint. Its menthol triggers your cold-sensing nerves, so it feels cool without changing temperature."
+ },
+ {
+  "common": "Rosemary",
+  "scientific": "Salvia rosmarinus",
+  "kind": "Herb",
+  "description": "An aromatic evergreen shrub with needle-like leaves and blue flowers, native to the Mediterranean.",
+  "fact": "In 2017 botanists moved rosemary into the sage genus. Its old name, Rosmarinus, means 'dew of the sea', after its seaside home."
+ },
+ {
+  "common": "Chili Pepper",
+  "scientific": "Capsicum annuum",
+  "kind": "Crop",
+  "description": "A bushy plant with white flowers and hot or sweet fruit, native to Mexico and Central America.",
+  "fact": "Birds can't feel capsaicin's burn, so they eat chilies and spread the seeds. Mammals, whose teeth would crush the seeds, get the heat."
+ },
+ {
+  "common": "Tomato",
+  "scientific": "Solanum lycopersicum",
+  "kind": "Crop",
+  "description": "A sprawling plant in the nightshade family, domesticated in the Americas for its juicy fruit.",
+  "fact": "In 1893 the US Supreme Court ruled the tomato a vegetable for tax purposes, even though botanically it's a berry."
+ },
+ {
+  "common": "Potato",
+  "scientific": "Solanum tuberosum",
+  "kind": "Crop",
+  "description": "A nightshade grown for its starchy underground tubers, domesticated in the Andes of Peru and Bolivia.",
+  "fact": "In 1995 the potato became the first vegetable grown in space, aboard the Space Shuttle Columbia. It was domesticated in the Andes."
+ },
+ {
+  "common": "Maize",
+  "scientific": "Zea mays",
+  "kind": "Crop",
+  "description": "A tall cereal grass domesticated in southern Mexico, now the most-produced grain on Earth.",
+  "fact": "Corn was bred from teosinte, a wild Mexican grass, about 9,000 years ago. Teosinte ears are tiny, with a dozen hard kernels."
+ },
+ {
+  "common": "Asian Rice",
+  "scientific": "Oryza sativa",
+  "kind": "Crop",
+  "description": "A semi-aquatic cereal grass domesticated in Asia, grown in flooded paddies across warm regions.",
+  "fact": "Rice is the main food for more than half of the world's people. Its paddies are flooded largely to drown out weeds."
+ },
+ {
+  "common": "Pineapple",
+  "scientific": "Ananas comosus",
+  "kind": "Crop",
+  "photo": 193509850,
+  "description": "A spiky-leaved bromeliad grown for its sweet fruit, native to South America.",
+  "fact": "Each pineapple is a hundred or more berries fused together. A plant takes about two years to make a single fruit."
+ },
+ {
+  "common": "Garden Strawberry",
+  "scientific": "Fragaria ananassa",
+  "kind": "Crop",
+  "description": "A low perennial with white flowers and red fruit that spreads by runners, grown worldwide.",
+  "fact": "The 'seeds' on a strawberry are its true fruits. The garden strawberry arose in 18th-century France from a chance cross of two American species."
+ },
+ {
+  "common": "Avocado",
+  "scientific": "Persea americana",
+  "kind": "Tree",
+  "description": "An evergreen tree with leathery leaves and creamy fruit, native to Mexico and Central America.",
+  "fact": "Its huge seed may have been spread by giant ground sloths and other megafauna that vanished over 10,000 years ago."
+ },
+ {
+  "common": "Black Pepper",
+  "scientific": "Piper nigrum",
+  "kind": "Vine",
+  "description": "A tropical climbing vine grown for its peppercorns, native to the Western Ghats of India.",
+  "fact": "Pepper was once so valuable in Europe that it was used to pay rents, taxes and dowries. Black, white and green pepper all come from this vine."
+ },
+ {
+  "common": "Ceylon Cinnamon",
+  "scientific": "Cinnamomum verum",
+  "kind": "Tree",
+  "description": "A small evergreen tree in the laurel family, native to Sri Lanka and southern India.",
+  "fact": "True cinnamon is the inner bark of a tree native to Sri Lanka. Most supermarket cinnamon is actually cassia, a close relative."
+ },
+ {
+  "common": "Garlic",
+  "scientific": "Allium sativum",
+  "kind": "Crop",
+  "photo": 543709104,
+  "description": "A bulb in the onion family with flat leaves and papery cloves, originally from Central Asia.",
+  "fact": "Garlic only smells when its cells are crushed, which lets an enzyme turn odorless alliin into pungent allicin, a defense against pests."
+ },
+ {
+  "common": "Peanut",
+  "scientific": "Arachis hypogaea",
+  "kind": "Crop",
+  "description": "A low annual legume with yellow pea-like flowers, domesticated in South America.",
+  "fact": "After its flowers are pollinated, the stalks bend down and push the developing pods into the soil. Peanuts are legumes, not nuts."
+ },
+ {
+  "common": "Hop",
+  "scientific": "Humulus lupulus",
+  "kind": "Vine",
+  "description": "A vigorous climbing vine whose cone-like flowers flavor beer, native across the Northern Hemisphere.",
+  "fact": "Hops are cousins of cannabis. Their resin gives beer its bitterness and helps keep it from spoiling."
+ },
+ {
+  "common": "Aloe Vera",
+  "scientific": "Aloe vera",
+  "kind": "Succulent",
+  "photo": 286309598,
+  "description": "A stemless succulent with thick, toothed, gel-filled leaves, probably from the Arabian Peninsula.",
+  "fact": "Aloe vera has been cultivated for thousands of years, so long that no one knows for sure where it grew wild."
+ },
+ {
+  "common": "Saguaro",
+  "scientific": "Carnegiea gigantea",
+  "kind": "Cactus",
+  "description": "A towering columnar cactus with upturned arms, native to the Sonoran Desert.",
+  "fact": "A saguaro may not grow its first arm until it's 50 to 100 years old. It lives only in the Sonoran Desert."
+ },
+ {
+  "common": "Prickly Pear",
+  "scientific": "Opuntia ficus-indica",
+  "kind": "Cactus",
+  "description": "A shrubby cactus with flat pads and sweet 'tuna' fruit, domesticated in Mexico.",
+  "fact": "Tiny cochineal insects living on its pads produce carmine, a crimson dye still used in food and lipstick."
+ },
+ {
+  "common": "Blue Agave",
+  "scientific": "Agave tequilana",
+  "kind": "Succulent",
+  "description": "A large succulent with a rosette of stiff, blue-gray spiny leaves, native to Jalisco, Mexico.",
+  "fact": "Blue agave grows for about 6 to 8 years before its heart is harvested and roasted to make tequila. Wild agaves are pollinated by bats."
+ },
+ {
+  "common": "Living Stones",
+  "scientific": "Lithops",
+  "kind": "Succulent",
+  "description": "Tiny paired-leaf succulents that hide among stones in the deserts of southern Africa.",
+  "fact": "Lithops mimic pebbles to avoid being eaten. Translucent 'windows' on top let light reach the parts of their leaves buried in sand."
+ },
+ {
+  "common": "Jade Plant",
+  "scientific": "Crassula ovata",
+  "kind": "Succulent",
+  "photo": 126892897,
+  "description": "A branching succulent shrub with thick, glossy, coin-like leaves, native to South Africa.",
+  "fact": "It opens its pores at night to take in CO2, then photosynthesizes by day with pores shut, saving water."
+ },
+ {
+  "common": "Snake Plant",
+  "scientific": "Dracaena trifasciata",
+  "kind": "Succulent",
+  "inat": "Sansevieria trifasciata",
+  "description": "A stiff succulent with upright, banded, sword-like leaves, native to tropical West Africa.",
+  "fact": "Its tough leaf fibers were once used for bowstrings, giving it the nickname 'bowstring hemp'. It was called Sansevieria until 2017."
+ },
+ {
+  "common": "Sensitive Plant",
+  "scientific": "Mimosa pudica",
+  "kind": "Herb",
+  "description": "A creeping herb in the pea family with feathery leaves and pink pom-pom flowers, from tropical America.",
+  "fact": "Its leaves fold up within seconds when touched. Experiments suggest it can learn to stop reacting to harmless repeated drops."
+ },
+ {
+  "common": "Rajah Pitcher Plant",
+  "scientific": "Nepenthes rajah",
+  "kind": "Carnivorous",
+  "description": "A carnivorous pitcher plant found only on the mountain slopes around Mount Kinabalu in Borneo.",
+  "fact": "Its giant pitchers can hold over 2 liters. Tree shrews lick nectar from the lid and leave droppings that feed the plant."
+ },
+ {
+  "common": "Round-leaved Sundew",
+  "scientific": "Drosera rotundifolia",
+  "kind": "Carnivorous",
+  "description": "A tiny carnivorous plant with round, sticky-haired leaves, found in bogs across the Northern Hemisphere.",
+  "fact": "Its sticky tentacles slowly curl around trapped insects. Darwin was so taken with sundews that he devoted much of a book to them."
+ },
+ {
+  "common": "Bracken Fern",
+  "scientific": "Pteridium aquilinum",
+  "kind": "Fern",
+  "description": "A large, coarse fern that spreads by underground rhizomes and colonizes open ground worldwide.",
+  "fact": "One of the most widespread plants on Earth, found on every continent except Antarctica. Ferns appeared some 200 million years before the first flowers."
+ },
+ {
+  "common": "Peat Moss",
+  "scientific": "Sphagnum",
+  "kind": "Moss",
+  "description": "Spongy mosses that build peat bogs, mostly in cool, wet parts of the Northern Hemisphere.",
+  "fact": "Sphagnum can hold about 20 times its dry weight in water. Peatlands, many built from it, store roughly twice as much carbon as all the world's forests."
+ },
+ {
+  "common": "Asian Watermeal",
+  "scientific": "Wolffia globosa",
+  "kind": "Aquatic",
+  "description": "A rootless, floating flowering plant less than a millimeter across, native to Asia.",
+  "fact": "It's the smallest flowering plant on Earth, about the size of a grain of sand. It can double its numbers in under two days."
+ },
+ {
+  "common": "Wollemi Pine",
+  "scientific": "Wollemia nobilis",
+  "kind": "Tree",
+  "description": "A rare conifer with knobbly bark, surviving wild only in remote canyons of the Blue Mountains.",
+  "fact": "Known only from fossils until 1994, when fewer than 100 wild trees were found in a canyon near Sydney. Firefighters saved them in 2020."
+ },
+ {
+  "common": "Upland Cotton",
+  "scientific": "Gossypium hirsutum",
+  "kind": "Crop",
+  "description": "A shrubby mallow grown for the fluffy fibers around its seeds, native to Mexico and Central America.",
+  "fact": "Each cotton fiber is a single plant cell that can grow a few centimeters long. Botanically, cotton is a seed hair."
+ },
+ {
+  "common": "Garden Pea",
+  "scientific": "Pisum sativum",
+  "kind": "Crop",
+  "description": "A climbing annual legume with tendrils and white flowers, domesticated in the Near East.",
+  "fact": "Gregor Mendel's pea crosses in the 1850s and 60s revealed the basic rules of heredity and laid the foundations of genetics."
+ },
+ {
+  "common": "Nasturtium",
+  "scientific": "Tropaeolum majus",
+  "kind": "Flower",
+  "photo": 428853889,
+  "description": "A trailing annual with round leaves and bright orange, red or yellow flowers, native to the Andes.",
+  "fact": "Water beads up and rolls right off its leaves. Both leaves and flowers are edible and taste peppery, like watercress."
+ },
+ {
+  "common": "Black-eyed Susan",
+  "scientific": "Rudbeckia hirta",
+  "kind": "Flower",
+  "description": "A North American wildflower with golden petals around a dark brown center.",
+  "fact": "Its petals carry ultraviolet bullseye patterns, invisible to us but obvious to bees, that point them to the center."
+ },
+ {
+  "common": "Purple Coneflower",
+  "scientific": "Echinacea purpurea",
+  "kind": "Flower",
+  "description": "A prairie perennial with pink-purple petals around a spiky orange cone, native to eastern North America.",
+  "fact": "Echinacea comes from the Greek for 'hedgehog', after its spiny central cone. Goldfinches love to pick its seeds."
+ },
+ {
+  "common": "Common Milkweed",
+  "scientific": "Asclepias syriaca",
+  "kind": "Flower",
+  "description": "A tall perennial with clusters of fragrant pink flowers and silky seed pods, native to eastern North America.",
+  "fact": "Monarch caterpillars eat only milkweeds and store their toxins, making the butterflies poisonous to birds."
+ },
+ {
+  "common": "Canada Goldenrod",
+  "scientific": "Solidago canadensis",
+  "kind": "Flower",
+  "description": "A tall perennial with plumes of tiny golden flowers, native to North America.",
+  "fact": "Goldenrod gets blamed for hay fever, but its heavy pollen is carried by insects. The real culprit is ragweed, which blooms at the same time."
+ },
+ {
+  "common": "Scotch Thistle",
+  "scientific": "Onopordum acanthium",
+  "kind": "Flower",
+  "description": "A towering biennial thistle with silvery, spiny leaves and purple flowers, native to Europe and western Asia.",
+  "fact": "The thistle is Scotland's emblem. Legend says a barefoot Norse raider stepped on one and yelped, warning the Scots of the attack."
+ },
+ {
+  "common": "White Clover",
+  "scientific": "Trifolium repens",
+  "kind": "Flower",
+  "description": "A low creeping legume with three-part leaves and white flower heads, native to Europe and Central Asia.",
+  "fact": "Only about 1 in 5,000 white clover leaves has four leaflets. Like other legumes, it enriches soil by fixing nitrogen."
+ },
+ {
+  "common": "Lady's Slipper Orchid",
+  "scientific": "Cypripedium calceolus",
+  "kind": "Flower",
+  "description": "A woodland orchid with a puffy yellow slipper-shaped lip, native to Europe and Asia.",
+  "fact": "In Britain it was picked down to a single wild plant in Yorkshire, which was guarded in secret for decades."
+ },
+ {
+  "common": "Chamomile",
+  "scientific": "Matricaria chamomilla",
+  "kind": "Flower",
+  "description": "An annual with small daisy-like flowers and feathery leaves, native to Europe and western Asia.",
+  "fact": "Chamomile comes from the Greek for 'earth apple', after the fruity smell of its flowers. It's a member of the daisy family."
+ },
+ {
+  "common": "Pot Marigold",
+  "scientific": "Calendula officinalis",
+  "kind": "Flower",
+  "description": "An easy annual with bright orange or yellow daisy-like flowers, long grown around the Mediterranean.",
+  "fact": "Its petals were once used to color butter and cheese, and as a cheap stand-in for saffron. Calendula refers to it blooming nearly every month."
+ },
+ {
+  "common": "Evening Primrose",
+  "scientific": "Oenothera biennis",
+  "kind": "Flower",
+  "description": "A tall biennial with pale yellow, lemon-scented flowers, native to eastern and central North America.",
+  "fact": "Its flowers open at dusk, sometimes fast enough to watch, to attract night-flying moths. By the next noon they've faded."
+ },
+ {
+  "common": "Dahlia",
+  "scientific": "Dahlia pinnata",
+  "kind": "Flower",
+  "description": "A tuberous perennial with bold, many-petaled flowers, native to the highlands of Mexico.",
+  "fact": "Mexico's national flower. The Aztecs grew dahlias as food and medicine, and the hollow stems of some species are said to have served as water pipes."
+ },
+ {
+  "common": "Yellow Gentian",
+  "scientific": "Gentiana lutea",
+  "kind": "Flower",
+  "description": "A tall mountain perennial with whorls of yellow star-shaped flowers, native to central and southern Europe.",
+  "fact": "Its roots are among the bitterest natural substances known. They flavor aperitifs and bitters like Suze and Angostura."
+ },
+ {
+  "common": "Cedar of Lebanon",
+  "scientific": "Cedrus libani",
+  "kind": "Tree",
+  "photo": 63806223,
+  "description": "A majestic conifer with flat-topped, layered branches, native to the mountains of the eastern Mediterranean.",
+  "fact": "It appears on Lebanon's flag. Ancient Phoenicians and Egyptians prized its fragrant, rot-resistant wood for ships and temples."
+ },
+ {
+  "common": "Common Ivy",
+  "scientific": "Hedera helix",
+  "kind": "Vine",
+  "description": "An evergreen climbing vine with lobed leaves that clings to walls and trees, native to Europe.",
+  "fact": "Ivy climbs with tiny rootlets that secrete a nanoparticle glue. Its late flowers are a vital food for insects heading into winter."
+ },
+ {
+  "common": "Lucky Bamboo",
+  "scientific": "Dracaena sanderiana",
+  "kind": "Houseplant",
+  "photo": 70338867,
+  "description": "A tropical plant with cane-like stems, native to Central Africa and sold worldwide as a houseplant.",
+  "fact": "Lucky bamboo isn't bamboo at all but a dracaena. Growers train its stems into spirals by rotating them toward the light."
+ },
+ {
+  "common": "Swiss Cheese Plant",
+  "scientific": "Monstera deliciosa",
+  "kind": "Houseplant",
+  "description": "A climbing tropical aroid with huge, split and holey leaves, native to southern Mexico and Central America.",
+  "fact": "Its leaf holes may help it catch sunflecks on the dim rainforest floor. Its fruit is edible when fully ripe and tastes like pineapple-banana."
+ },
+ {
+  "common": "Fiddle-leaf Fig",
+  "scientific": "Ficus lyrata",
+  "kind": "Houseplant",
+  "description": "A tree with large, violin-shaped leaves, native to the lowland rainforests of western and central Africa.",
+  "fact": "In West African rainforests it often starts life as a strangler, sprouting high on another tree and sending roots down to the ground."
+ },
+ {
+  "common": "Spider Plant",
+  "scientific": "Chlorophytum comosum",
+  "kind": "Houseplant",
+  "description": "A clump-forming perennial with arching striped leaves, native to tropical and southern Africa.",
+  "fact": "It reproduces by sending out runners tipped with baby plantlets that root wherever they touch soil. It's native to southern Africa."
+ },
+ {
+  "common": "Queen of the Night",
+  "scientific": "Selenicereus grandiflorus",
+  "kind": "Cactus",
+  "description": "A climbing cactus with huge, fragrant white flowers, native to the Caribbean, Mexico and Central America.",
+  "fact": "Queen of the night blooms just once a year, for a single night. Its vanilla-scented flowers wilt by morning."
+ },
+ {
+  "common": "Dragon Fruit",
+  "scientific": "Selenicereus undatus",
+  "kind": "Cactus",
+  "photo": 254629729,
+  "description": "A climbing, three-ribbed cactus grown across the tropics for its pink-skinned fruit.",
+  "fact": "This climbing cactus opens huge white flowers only at night, pollinated by bats and moths. By dawn they close for good."
+ },
+ {
+  "common": "Edible Fig",
+  "scientific": "Ficus carica",
+  "kind": "Tree",
+  "description": "A deciduous tree with large lobed leaves and sweet fruit, native to the Middle East and western Asia.",
+  "fact": "A fig is a flower turned inside out. In the wild, tiny fig wasps crawl inside to pollinate the hidden blossoms."
+ },
+ {
+  "common": "Wild Strawberry",
+  "scientific": "Fragaria vesca",
+  "kind": "Flower",
+  "description": "A small perennial with white flowers and tiny red berries, native across the Northern Hemisphere.",
+  "fact": "Wild strawberries are tiny but intensely fragrant. Botanically the strawberry is a rose relative, in the family Rosaceae."
+ },
+ {
+  "common": "Cotton Grass",
+  "scientific": "Eriophorum angustifolium",
+  "kind": "Sedge",
+  "description": "A sedge of bogs and tundra with cottony seed heads, common across the Arctic and the far north.",
+  "fact": "Its fluffy white seed heads dot Arctic bogs. People once stuffed pillows with it and used it as wick for oil lamps."
+ },
+ {
+  "common": "Arctic Poppy",
+  "scientific": "Papaver radicatum",
+  "kind": "Flower",
+  "inat": "Oreomecon radicata",
+  "description": "A small poppy with yellow or white cup-shaped flowers, native to the high Arctic.",
+  "fact": "Its cup-shaped flowers turn to follow the sun, focusing warmth onto the center. Insects bask inside to warm up."
+ },
+ {
+  "common": "Ocotillo",
+  "scientific": "Fouquieria splendens",
+  "kind": "Desert plant",
+  "description": "A desert shrub of tall, spiny, whip-like stems tipped with red flowers, native to the Southwest deserts.",
+  "fact": "It sprouts leaves within days of rain and drops them when it dries out, repeating the cycle several times a year."
+ },
+ {
+  "common": "Night-blooming Jasmine",
+  "scientific": "Cestrum nocturnum",
+  "kind": "Flower",
+  "description": "An evergreen shrub with clusters of tiny greenish-white tubular flowers, native to the West Indies.",
+  "fact": "Its tiny flowers are almost unnoticeable by day, but at night they release one of the strongest scents in the plant world."
+ }
+]

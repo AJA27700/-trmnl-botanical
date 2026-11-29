@@ -1,0 +1,21 @@
+<style>
+  .potd { display: flex; gap: 12px; align-items: center; width: 100%; height: 100%; }
+  .potd img { image-rendering: pixelated; display: block; flex: none; }
+  .potd-frame { border: 2px solid #000; line-height: 0; flex: none; }
+  .potd-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; align-self: stretch; }
+  .potd-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; line-height: 1.2; }
+</style>
+<div class="layout">
+  <div class="potd">
+    <div class="potd-frame"><img class="image" src="{{ img_photo_square }}" width="164" height="164" alt=""></div>
+    <div class="potd-text">
+      <span class="title title--small">{{ plant_common }}</span>
+      <span class="label label--small"><i>{{ plant_scientific }}</i></span>
+      <p class="description potd-fact">{{ fun_fact }}</p>
+    </div>
+  </div>
+</div>
+<div class="title_bar">
+  <img class="image" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C10 3 4 8 4 15c0 1.6.4 3 1 4.2L3 21l1.4 1.4 2-2C7.6 21.4 9.2 22 11 22c7 0 11-7 9-19zM8 18c2-5 5-8 9-10-3 3-6 6-9 10z'/%3E%3C/svg%3E" alt="">
+  <span class="title">Plant of the Day</span>
+</div>

@@ -1,0 +1,4 @@
+requests>=2.31
+numpy>=1.26
+Pillow>=10.1
+mapbox-vector-tile>=2.0
