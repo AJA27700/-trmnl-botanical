@@ -1,26 +1,32 @@
 <style>
-  .potd { display: flex; gap: 18px; width: 100%; height: 100%; }
+  .potd { display: flex; gap: 16px; width: 100%; height: 100%; }
   .potd img { image-rendering: pixelated; display: block; flex: none; }
   .potd-frame { border: 2px solid #000; line-height: 0; flex: none; align-self: flex-start; }
-  .potd-left { display: flex; flex-direction: column; gap: 4px; width: 224px; flex: none; }
-  .potd-credit { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 224px; display: block; }
-  .potd-stats { margin-top: auto; display: flex; flex-direction: column; gap: 5px; }
-  .potd-seen { line-height: 1.2; }
+  .potd-left { display: flex; flex-direction: column; justify-content: space-between; width: 284px; flex: none; }
+  .potd-credit { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 284px; display: block; }
+  .potd-stats { display: flex; flex-direction: column; gap: 4px; padding-top: 3px; }
+  .potd-iucn { display: flex; gap: 3px; margin-top: 1px; }
+  .potd-iucn span { flex: 1; text-align: center; border: 1.5px solid #000; border-radius: 4px; font: 700 13px/18px Inter, sans-serif; }
+  .potd-iucn span.on { background: #000; color: #fff; transform: scale(1.12); }
+  .potd-iucn-scale { display: flex; justify-content: space-between; font-family: TRMNL12, sans-serif; font-size: 12px; line-height: 11px; margin-top: 0; -webkit-font-smoothing: none; }
   .potd-legend { display: flex; align-items: center; gap: 4px; }
   .potd-right { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; flex: 1; }
   .potd-name { display: flex; flex-direction: column; gap: 3px; }
   .potd-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.25; margin-top: 2px; }
   .potd-tag { vertical-align: 3px; margin-right: 2px; }
-  .potd-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 19px; line-height: 1.2; flex: none; }
+  .potd-fact { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-size: 19px; line-height: 1.2; flex: none; }
 </style>
 <div class="layout layout--left layout--top">
   <div class="potd">
     <div class="potd-left">
-      <div class="potd-frame"><img class="image" src="{{ img_photo_tall }}" width="220" height="{{ photo_tall_height }}" alt=""></div>
-      <span class="label label--small potd-credit">{{ photo_credit }}</span>
+      <div class="potd-frame"><img class="image" src="{{ img_photo_tall }}" width="280" height="311" alt=""></div>
       <div class="potd-stats">
-        <span class="title title--small">{{ records_label }}</span>
-        {% if top_countries_text != "" %}<span class="description potd-seen">Most seen in {{ top_countries_text }}</span>{% endif %}
+        <span class="label label--small potd-credit">{{ photo_credit }}</span>
+        <div class="potd-iucn">
+          {% assign codes = "EX,EW,CR,EN,VU,NT,LC" | split: "," %}{% for c in codes %}<span class="{% if c == iucn_code %}on{% endif %}">{{ c }}</span>{% endfor %}
+        </div>
+        <div class="potd-iucn-scale"><span>Extinct</span><span>Threatened</span><span>Least concern</span></div>
+        <span class="title title--small">{% if iucn_code == "NE" %}Not evaluated by IUCN{% else %}{{ iucn_label }}{% endif %}</span>
         <span class="potd-legend"><span class="label label--small">few</span><img src="{{ img_legend }}" width="73" height="10" alt=""><span class="label label--small">many records</span></span>
       </div>
     </div>
@@ -34,7 +40,7 @@
         <p class="description description--large potd-desc">{{ plant_description }}</p>
       </div>
       <p class="description description--xlarge potd-fact"><span class="label label--small label--inverted potd-tag">Fun fact</span> {{ fun_fact }}</p>
-      <img class="image" src="{{ img_map_large }}" width="538" height="215" alt="">
+      <img class="image" src="{{ img_map_large }}" width="480" height="192" alt="">
     </div>
   </div>
 </div>

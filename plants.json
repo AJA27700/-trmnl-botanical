@@ -47,6 +47,7 @@
   "scientific": "Rafflesia arnoldii",
   "kind": "Flower",
   "inat": "Rafflesia arnoldi",
+  "photo": 101228662,
   "description": "A parasitic plant of Sumatra and Borneo, seen only when its huge rust-red flower bursts open.",
   "fact": "It makes the largest single flower on Earth, up to about 1 m across, but has no leaves, stems or roots. It lives hidden inside jungle vines as a parasite."
  },
@@ -1050,5 +1051,39 @@
   "kind": "Flower",
   "description": "An evergreen shrub with clusters of tiny greenish-white tubular flowers, native to the West Indies.",
   "fact": "Its tiny flowers are almost unnoticeable by day, but at night they release one of the strongest scents in the plant world."
+ },
+ {
+  "common": "St Helena Olive",
+  "scientific": "Nesiota elliptica",
+  "kind": "Tree",
+  "extinct": true,
+  "description": "A small tree in the buckthorn family with pink flowers, found only on the remote Atlantic island of St Helena.",
+  "fact": "Its last wild tree died in 1994. Botanists tried grafting and tissue culture, but the final cultivated plant died in 2003."
+ },
+ {
+  "common": "Franklin Tree",
+  "scientific": "Franklinia alatamaha",
+  "kind": "Tree",
+  "extinct": true,
+  "description": "A small tree with white, camellia-like flowers that once grew along Georgia's Altamaha River.",
+  "fact": "Not seen in the wild since 1803. Every Franklinia alive today descends from seeds William Bartram collected, and it's named for Benjamin Franklin."
+ },
+ {
+  "common": "Toromiro",
+  "scientific": "Sophora toromiro",
+  "kind": "Tree",
+  "extinct": true,
+  "photo": 19578952,
+  "description": "A small tree in the pea family with yellow flowers, once native only to Easter Island (Rapa Nui).",
+  "fact": "The last wild toromiro died around 1960. The species survives because Thor Heyerdahl's expedition collected seeds from that final tree in 1956."
+ },
+ {
+  "common": "Cooke's Koki'o",
+  "scientific": "Kokia cookei",
+  "kind": "Tree",
+  "extinct": true,
+  "photo": 383872679,
+  "description": "A small Hawaiian tree in the mallow family with curling red flowers, from the dry forests of Molokai.",
+  "fact": "Its last wild tree died in 1950. A cultivated tree burned in 1978, and a single surviving branch, grafted onto a relative, saved the species."
  }
 ]

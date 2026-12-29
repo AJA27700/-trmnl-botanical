@@ -38,14 +38,17 @@ ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo(os.environ.get("PLANT_TZ", "America/New_York"))
 EPOCH = dt.date(2026, 1, 1)
 SHUFFLE_SEED = "plant-of-the-day"
+LOST_SPECIES_DAYS = {(4, 22), (11, 30)}  # Earth Day; Remembrance Day for Lost Species
+IUCN = {"EX": "Extinct", "EW": "Extinct in the Wild", "CR": "Critically Endangered", "EN": "Endangered",
+        "VU": "Vulnerable", "NT": "Near Threatened", "LC": "Least Concern", "DD": "Data Deficient"}
 
 # Pixel sizes match the boxes in trmnl/*.liquid exactly, so TRMNL never
 # rescales a dithered image (rescaling 1-bit art causes moire).
 PHOTO_SIZES = {"photo_square": (164, 164), "photo_small": (136, 136)}
 # The main-view photo is 220px wide; its height flexes with the chosen photo so
 # landscape shots aren't zoomed into a thin strip and portrait ones fill the column.
-TALL_W, TALL_H_MIN, TALL_H_MAX = 220, 165, 284
-MAP_SIZES = {"map_large": (538, 215), "map_medium": (360, 144), "map_small": (340, 136)}
+TALL_W, TALL_H = 280, 311  # main-view photo: fills the left column exactly
+MAP_SIZES = {"map_large": (480, 192), "map_medium": (360, 144), "map_small": (340, 136)}
 # Licenses that allow a cropped, dithered copy to be published (no ND, no all-rights-reserved)
 OK_LICENSES = {"cc0", "pd", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa"}
 LAT_TOP, LAT_BOTTOM = 84.0, -60.0  # crop Antarctica; plate carree, 2.5:1
@@ -83,6 +86,12 @@ def pick_plant(plants: list[dict], day: dt.date, override: str | None = None) ->
         if o.isdigit():
             return plants[int(o) % len(plants)]
         sys.exit(f"No plant matches override {override!r}")
+    lost = [p for p in plants if p.get("extinct")]
+    if lost and (day.month, day.day) in LOST_SPECIES_DAYS:
+        # Twice a year, an extinct (or extinct-in-the-wild) plant, cycling through the list
+        n = sum(1 for d in range((day - EPOCH).days) if ((EPOCH + dt.timedelta(d)).month, (EPOCH + dt.timedelta(d)).day) in LOST_SPECIES_DAYS)
+        return lost[n % len(lost)]
+    plants = [p for p in plants if not p.get("extinct")]
     order = list(range(len(plants)))
     random.Random(SHUFFLE_SEED).shuffle(order)  # mixes flowers, trees, crops...
     return plants[order[(day - EPOCH).days % len(plants)]]
@@ -130,21 +139,34 @@ def gbif_country_stats(taxon_key: int) -> tuple[int, list[str]]:
     return int(d.get("count", 0)), top
 
 
+def iucn_status(taxon_key: int, taxon: dict | None) -> str:
+    """Global IUCN Red List code from GBIF, else iNaturalist's global IUCN entry; 'NE' if none."""
+    try:
+        code = get(f"https://api.gbif.org/v1/species/{taxon_key}/iucnRedListCategory").json().get("code")
+        if code in IUCN:
+            return code
+    except Exception as e:
+        print(f"  GBIF IUCN lookup failed: {e}", file=sys.stderr)
+    for c in (taxon or {}).get("conservation_statuses") or []:
+        if "IUCN" in (c.get("authority") or "") and not c.get("place") and (c.get("status") or "").upper() in IUCN:
+            return c["status"].upper()
+    return "NE"
+
+
 # ---------------------------------------------------------------- photo
 def norm(name: str) -> str:
     return " ".join(name.lower().replace("\u00d7", " ").replace("subsp.", " ").split())
 
 
 def tall_fit(aspect: float) -> tuple[int, float]:
-    """Height of the main-view photo for a source of this width/height ratio, and the share of it kept."""
-    h = round(min(max(TALL_W / aspect, TALL_H_MIN), TALL_H_MAX))
-    slot = TALL_W / h
-    return h, min(aspect, slot) / max(aspect, slot)
+    """Main-view photo height (fixed) and the share of a photo of this aspect kept after cropping."""
+    slot = TALL_W / TALL_H
+    return TALL_H, min(aspect, slot) / max(aspect, slot)
 
 
 def choose_photo(photos: list[dict]) -> dict | None:
     """Use iNaturalist's community-chosen default photo (it shows the plant best) unless it is
-    unusable or would lose more than 15% to cropping; then take the best-fitting of the top few."""
+    unusable or would lose more than about a quarter to cropping; then take the best-fitting of the top few."""
     usable = []
     for rank, ph in enumerate(photos[:8]):
         dims = ph.get("original_dimensions") or {}
@@ -152,7 +174,7 @@ def choose_photo(photos: list[dict]) -> dict | None:
             usable.append((rank, ph, tall_fit(dims["width"] / dims["height"])[1]))
     if not usable:
         return None
-    if usable[0][2] >= 0.85:
+    if usable[0][2] >= 0.6:
         return usable[0][1]
     return max(usable[:5], key=lambda u: u[2] - 0.04 * u[0])[1]
 
@@ -449,6 +471,7 @@ def build(day: dt.date, out: Path, base: str, override: str | None) -> dict:
     for name, size in sizes.items():
         dither_photo(photo, size).save(out / "img" / f"{name}.png", optimize=True)
 
+    iucn = iucn_status(match["key"], taxon)
     url = lambda n: f"{base}img/{n}.png?v={v}"
     data = {
         "date": day.isoformat(),
@@ -459,6 +482,8 @@ def build(day: dt.date, out: Path, base: str, override: str | None) -> dict:
         "plant_kind": plant["kind"],
         "plant_description": plant.get("description") or auto_description(taxon),
         "fun_fact": plant["fact"],
+        "iucn_code": iucn,
+        "iucn_label": IUCN.get(iucn, "Not evaluated"),
         "records_total": total,
         "records_label": f"{compact(total)} GBIF records" if total else "No GBIF records",
         "top_countries": " · ".join(top),

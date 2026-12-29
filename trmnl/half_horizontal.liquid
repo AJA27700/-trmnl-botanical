@@ -17,7 +17,7 @@
     <div>
       <img class="image" src="{{ img_map_small }}" width="340" height="136" alt="">
       <div class="potd-meta">
-        <span class="label label--small">{{ records_label }}</span>
+        <span class="label label--small">{% if iucn_code == "NE" %}Not evaluated by IUCN{% else %}IUCN: {{ iucn_label }}{% endif %}</span>
         <img src="{{ img_legend }}" width="73" height="10" alt="" style="align-self:center">
       </div>
     </div>
