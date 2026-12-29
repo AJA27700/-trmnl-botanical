@@ -1,0 +1,55 @@
+name: Plant of the Day
+
+on:
+  schedule:
+    - cron: "23 5 * * *" # 00:23 New York in winter, 01:23 in summer
+  workflow_dispatch:
+    inputs:
+      plant:
+        description: "Force a plant by common or scientific name (optional)"
+        required: false
+  push:
+    branches: [main]
+    paths: ["plants.json", "build.py", "data/**", ".github/workflows/plant-of-the-day.yml"]
+
+permissions:
+  actions: write # keep the daily schedule from being auto-disabled
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build today's plant
+        run: python build.py --out site
+        env:
+          PLANT_OVERRIDE: ${{ github.event.inputs.plant }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      # GitHub pauses scheduled workflows after 60 days without repo activity.
+      # Re-enabling the workflow via the API resets that clock.
+      - name: Keep schedule alive
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/plant-of-the-day.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
